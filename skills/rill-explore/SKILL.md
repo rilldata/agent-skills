@@ -232,7 +232,7 @@ allOf:
                     exclude:
                         - country
                 - dimensions:
-                    expr: ^public_.*$
+                    regex: ^public_.*$
         display_name:
             description: Refers to the display name for the explore dashboard
             type: string
@@ -287,7 +287,7 @@ allOf:
                     exclude:
                         - sum_of_total
                 - measures:
-                    expr: ^public_.*$
+                    regex: ^public_.*$
         metrics_view:
             description: Refers to the metrics view resource
             type: string
