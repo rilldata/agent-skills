@@ -984,6 +984,11 @@ allOf:
                     type: string
                 description: HTTP headers to include in the request
                 type: object
+            max_file_size_bytes:
+                description: |
+                    Maximum size in bytes of a file this connector downloads for a ClickHouse model, after decompression.
+                    Defaults to 536870912 (512 MiB). The ClickHouse model reads the whole file into memory, so raise it only as far as the runtime's memory allows.
+                type: integer
             path_prefixes:
                 description: |
                     A list of HTTP/HTTPS URL prefixes that this connector is allowed to access.
@@ -1676,7 +1681,7 @@ allOf:
               display_name: Linear
               driver: mcp
               security:
-                access: '''{{ .user.domain }}'' == ''example.com'''
+                access: '{{ as_sql_string .user.domain }} == ''example.com'''
                 agents:
                     - analyst
                 exclude:

@@ -1388,7 +1388,7 @@ examples:
         glob:
             connector: gcs
             path: gs://rilldata-public/github-analytics/Clickhouse/2025/*/commits_*.parquet
-      sql: SELECT * FROM read_parquet('{{ .partition.uri }}')
+      sql: SELECT * FROM read_parquet({{ as_sql_string .partition.uri }})
       type: model
     - incremental: true
       output:
@@ -1400,7 +1400,7 @@ examples:
             path: gs://rilldata-public/github-analytics/Clickhouse/2025/*/*
       refresh:
         cron: 0 8 * * *
-      sql: "SELECT * \n  FROM read_parquet('gs://rilldata-public/{{ .partition.path }}/commits_*.parquet') \n  WHERE '{{ .partition.path }}' IS NOT NULL\n"
+      sql: "SELECT * \n  FROM read_parquet({{ as_sql_string (printf \"gs://rilldata-public/%s/commits_*.parquet\" .partition.path) }}) \n  WHERE {{ as_sql_string .partition.path }} IS NOT NULL\n"
       type: model
     - connector: snowflake
       incremental: true
@@ -1409,7 +1409,7 @@ examples:
       partitions:
         connector: duckdb
         sql: SELECT range as day FROM range(TIMESTAMPTZ '2024-01-01', now(), INTERVAL 1 DAY)
-      sql: SELECT * FROM events WHERE date_trunc('day', event_time) = '{{ .partition.day }}'
+      sql: SELECT * FROM events WHERE date_trunc('day', event_time) = {{ as_sql_string .partition.day }}
       stage:
         connector: s3
         path: s3://bucket/temp-data
